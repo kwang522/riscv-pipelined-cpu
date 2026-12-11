@@ -9,7 +9,7 @@ A 5-stage pipelined RISC-V (RV32I) core built in a computer architecture course,
    └────────── redirect (branch / jump) ─┘
 ```
 
-## Core (`rtl/lab6.sv`)
+## Core (`rtl/pipelined_core.sv`)
 
 - **Full RV32I base integer set:** ALU, LUI and AUIPC, every branch, JAL and JALR, and byte, halfword and word loads and stores, signed and unsigned.
 - **Forwarding** into execute from EX/MEM (distance 1) and from writeback (distance 2). The register file forwards a same-cycle write into decode (distance 3).
@@ -46,23 +46,28 @@ make soak
 ## Repository layout
 
 ```
-rtl/lab6.sv          the pipelined core
-rtl/riscv.sv         RV32I decode / execute / memory helper package
-rtl/base.sv, memory_io.sv, memory.sv
-tb/top.sv            testbench
-tools/rvasm.py       small RV32I assembler
-tools/iss.py         reference instruction-set simulator
-tools/gen_random.py  random program generator
-tools/run_tests.py   build + compare runner
-tests/asm/           directed test programs
-labs/                earlier lab checkpoints
+rtl/pipelined_core.sv  the pipelined core (final lab)
+rtl/riscv_pkg.sv       RV32I decode / execute / memory helper package
+rtl/base.sv            shared types and macros
+rtl/memory_io.sv       memory request/response structs
+rtl/sim_memory.sv      two-port simulation memory
+tb/tb_top.sv           testbench
+tools/rvasm.py         small RV32I assembler
+tools/iss.py           reference instruction-set simulator
+tools/gen_random.py    random program generator
+tools/run_tests.py     build + compare runner
+tests/asm/             directed test programs
+labs/                  earlier lab checkpoints (see below)
 ```
 
 ## Notes
 
-- **Support files are my own.** The course provided `riscv.sv`, `base.sv`, `memory_io.sv`, `memory.sv` and a test harness, which aren't included here. The versions in `rtl/` were written from the RISC-V spec to match the interfaces the core uses.
+- **Support files are my own.** The course provided `riscv.sv`, `base.sv`, `memory_io.sv`, `memory.sv` and a test harness, which aren't included here. The replacements in `rtl/` (`riscv_pkg.sv`, `base.sv`, `memory_io.sv`, `sim_memory.sv`) were written from the RISC-V spec to match the interfaces the core uses.
 - **Lab history.** `labs/` holds the earlier checkpoints as they were submitted. They depend on the course files, so this repo doesn't build them.
-  - lab 1: instruction disassembler
-  - labs 2–4: multicycle cores: ALU ops (lab 2), then loads/stores and LUI/AUIPC (lab 3), then branches and jumps (lab 4)
-  - lab 5: first pipeline attempt
-- **Commit history.** The first commit has the original lab 6. The fix commit lists every bug that was found and corrected.
+  - `01_disassembler.sv`: instruction decoder / disassembler
+  - `02_multicycle_alu.sv`: multicycle core with R- and I-type ALU ops
+  - `03_multicycle_load_store.sv`: adds loads, stores, LUI and AUIPC
+  - `04_multicycle_branch_jump.sv`: adds branches, JAL and JALR
+  - `05_pipeline_first_attempt.sv`: first 5-stage pipeline
+  - the final lab is `rtl/pipelined_core.sv`
+- **Commit history.** The first commit has the original final lab (then named `lab6.sv`). The fix commit lists every bug that was found and corrected.

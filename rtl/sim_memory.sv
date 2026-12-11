@@ -1,10 +1,10 @@
-// memory.sv - simulation memory with an instruction port and a data port.
+// sim_memory.sv - simulation memory with an instruction port and a data port.
 // Stand-in for the course-provided memory.sv (not included in this repo).
 //
 // Both ports share one array. A request accepted on cycle t is answered on
 // cycle t+1 (fixed one-cycle latency). Stores use byte-lane write enables.
-`ifndef _memory_sv
-`define _memory_sv
+`ifndef _sim_memory_sv
+`define _sim_memory_sv
 
 `include "memory_io.sv"
 

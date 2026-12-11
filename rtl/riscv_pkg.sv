@@ -1,9 +1,9 @@
-// riscv.sv - RV32I types and helper functions used by the lab 6 core.
+// riscv_pkg.sv - RV32I types and helper functions used by the pipelined core.
 // Stand-in for the course-provided riscv.sv (not included in this repo).
 // Written from the RISC-V unprivileged ISA spec, matching the names and
 // call signatures the core uses.
-`ifndef _riscv_sv
-`define _riscv_sv
+`ifndef _riscv_pkg_sv
+`define _riscv_pkg_sv
 
 `include "base.sv"
 `include "memory_io.sv"

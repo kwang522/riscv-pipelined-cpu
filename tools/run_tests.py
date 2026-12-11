@@ -6,7 +6,7 @@ expected registers and memory, run it on the RTL, and compare.
 
     python3 tools/run_tests.py                 # directed tests + 200 random
     python3 tools/run_tests.py --random 1000   # more random programs
-    python3 tools/run_tests.py --core rtl/lab6.sv
+    python3 tools/run_tests.py --core rtl/pipelined_core.sv
 """
 import argparse
 import glob
@@ -28,7 +28,7 @@ def build(core, obj_dir):
     core_dir = os.path.dirname(os.path.abspath(core))
     cmd = ["verilator", "--binary", "-j", "0", "-Wno-fatal", "-Wno-lint", "-Wno-style",
            "-Wno-UNOPTFLAT", f"-I{core_dir}", f"-I{os.path.join(ROOT, 'rtl')}",
-           "--top-module", "top", os.path.join(ROOT, "tb", "top.sv"),
+           "--top-module", "top", os.path.join(ROOT, "tb", "tb_top.sv"),
            "-Mdir", obj_dir, "-o", "sim"]
     res = subprocess.run(cmd, capture_output=True, text=True)
     if res.returncode != 0:
@@ -97,7 +97,7 @@ def run_one(sim, name, source, work):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--core", default=os.path.join(ROOT, "rtl", "lab6.sv"))
+    ap.add_argument("--core", default=os.path.join(ROOT, "rtl", "pipelined_core.sv"))
     ap.add_argument("--random", type=int, default=200, help="number of random programs")
     ap.add_argument("--length", type=int, default=300, help="instructions per random program")
     ap.add_argument("--seed", type=int, default=1)

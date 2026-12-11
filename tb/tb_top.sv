@@ -1,4 +1,4 @@
-// top.sv - testbench for the lab 6 pipelined core.
+// tb_top.sv - testbench for the pipelined core.
 //
 // Usage (after building):  +hex=<program.hex> +dump=<out.txt> [+max_cycles=N]
 //
@@ -9,8 +9,8 @@
 // reference model in tools/iss.py.
 `timescale 1ns/1ps
 
-`include "lab6.sv"
-`include "memory.sv"
+`include "pipelined_core.sv"
+`include "sim_memory.sv"
 
 module top;
     localparam logic [31:0] RESET_PC  = 32'h0001_0000;

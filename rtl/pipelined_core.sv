@@ -1,4 +1,4 @@
-// lab6.sv - 5-stage pipelined RV32I core
+// pipelined_core.sv - 5-stage pipelined RV32I core
 //
 //   fetch -> decode (+ register file / writeback) -> execute -> memory -> writeback
 //
@@ -10,10 +10,10 @@
 //   * Control: predict PC+4; branches and jumps resolve in execute. On a
 //     mispredict, fetch is redirected and the instruction in decode is flushed
 //     (2-cycle penalty).
-`ifndef __lab6_sv
-`define __lab6_sv
+`ifndef _pipelined_core_sv
+`define _pipelined_core_sv
 
-`include "riscv.sv"
+`include "riscv_pkg.sv"
 
 typedef struct packed {
     bool valid;
